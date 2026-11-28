@@ -6,10 +6,11 @@ const {
   SYNC_RATE_LIMIT_MAX_WAIT_MS,
   GRAPHQL_TIMEOUT_MS,
   ANILIST_PER_PAGE,
+  SECONDS_PER_DAY,
 } = require('../config/constants');
 
 const ANILIST = process.env.ANILIST_API_URL || 'https://graphql.anilist.co';
-const ANIME_FIELDS = `id idMal title { romaji english } coverImage { large extraLarge } bannerImage averageScore popularity episodes genres description status season seasonYear studios(isMain:true) { nodes { name } } trailer { site id } format startDate { year month day } nextAiringEpisode { episode airingAt timeUntilAiring }`;
+const ANIME_FIELDS = `id idMal title { romaji english } coverImage { large extraLarge } bannerImage averageScore popularity episodes duration genres description status season seasonYear studios(isMain:true) { nodes { name } } trailer { site id } format startDate { year month day } nextAiringEpisode { episode airingAt timeUntilAiring }`;
 
 const STATUS_LABELS = {
   RELEASING: 'Ongoing',
@@ -91,6 +92,7 @@ function mapAnime(a) {
     votes: a.popularity || 0,
     year: a.seasonYear || 0,
     episodes: a.episodes || 0,
+    duration: a.duration || 24,
     status: statusLabel(a.status),
     genres: a.genres || [],
     synopsis: a.description || '',
@@ -422,7 +424,7 @@ exports.getDetails = async (req, res) => {
       popularity: a.popularity || 0,
       year: a.seasonYear || 0,
       episodes: a.episodes || 0,
-      duration: a.duration || 0,
+      duration: a.duration || 24,
       status: statusLabel(a.status),
       genres: a.genres || [],
       synopsis: a.description || '',
@@ -494,8 +496,8 @@ exports.getRecommendations = async (req, res) => {
 exports.getSchedule = async (req, res) => {
   try {
     const start = parseInt(req.query.start) || Math.floor(Date.now() / 1000);
-    const end = parseInt(req.query.end) || start + 86400;
-    const cacheKey = `schedule_${Math.floor(start / 86400)}`;
+    const end = parseInt(req.query.end) || start + SECONDS_PER_DAY;
+    const cacheKey = `schedule_${Math.floor(start / SECONDS_PER_DAY)}`;
     const cached = getCached(cacheKey);
     if (cached) return res.json({ success: true, data: cached });
 

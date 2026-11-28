@@ -129,7 +129,7 @@ const handleCardClick = (animeId, e) => {
       if (h) {
         totalEps += h.episode;
         const completedEps = Math.max(0, h.episode - 1);
-        totalSecs += (completedEps * 24 * 60) + (Math.floor(h.position) || 0);
+        totalSecs += (completedEps * ((h.duration || 24) * 60)) + (Math.floor(h.position) || 0);
       }
     });
 

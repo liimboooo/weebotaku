@@ -7,7 +7,7 @@ const { sendVerificationEmail, sendPasswordResetEmail } = require('../emailServi
 const bcrypt = require('bcryptjs');
 const malService = require('../services/malService');
 const anilistService = require('../services/anilistService');
-const { MAX_FAVORITES, MAX_ACTIVITIES, MAX_COLLECTIONS } = require('../config/constants');
+const { MAX_FAVORITES, MAX_ACTIVITIES, MAX_COLLECTIONS, EMAIL_VERIFICATION_EXPIRY_HOURS } = require('../config/constants');
 
 async function pushToConnectedServices(user, animeId, listStatus, rating = 0, progress = 0) {
   try {
@@ -91,7 +91,7 @@ exports.register = async (req, res) => {
 
     const token = require('crypto').randomBytes(32).toString('hex');
     user.emailVerificationToken = token;
-    user.emailVerificationExpires = new Date(Date.now() + 24 * 60 * 60 * 1000);
+    user.emailVerificationExpires = new Date(Date.now() + EMAIL_VERIFICATION_EXPIRY_HOURS * 60 * 60 * 1000);
     user.emailVerified = false;
     await user.save();
 
@@ -801,7 +801,7 @@ exports.requestEmailVerify = async (req, res) => {
     if (user.emailVerified) return res.json({ success: true, message: 'Email already verified' });
     const token = require('crypto').randomBytes(32).toString('hex');
     user.emailVerificationToken = token;
-    user.emailVerificationExpires = new Date(Date.now() + 24 * 60 * 60 * 1000);
+    user.emailVerificationExpires = new Date(Date.now() + EMAIL_VERIFICATION_EXPIRY_HOURS * 60 * 60 * 1000);
     await user.save();
     await sendVerificationEmail(user.email, token, user.username).catch(err => {
       console.error('Failed to send verification email:', err.message);

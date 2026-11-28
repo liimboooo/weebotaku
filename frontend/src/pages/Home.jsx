@@ -276,20 +276,9 @@ function SectionHeader({ icon: Icon, title, subtitle, action }) {
         </div>
       </motion.div>
       {action && (
-        <motion.button
-          className="section-action"
-          onClick={action}
-          aria-label="Browse all"
-          title="Browse all"
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ type: "spring", stiffness: 180, damping: 22, delay: 0.1 }}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.94 }}
-        >
-          <ChevronRight size={18} />
-        </motion.button>
+        <button className="cw-see-all" onClick={action}>
+          See All →
+        </button>
       )}
     </div>
   );
@@ -449,8 +438,12 @@ function HeroSpotlight({ spotlight, onWatch, onDetails }) {
               <Star size={10} fill="currentColor" /> {spotlight.rating.toFixed(1)}% Match
             </span>
           )}
-          <span className="hero-pill hero-pill--meta">{spotlight.episodes || '??'} EP</span>
-          <span className="hero-pill hero-pill--meta">{spotlight.year || spotlight.season || '?'}</span>
+          {spotlight.episodes > 0 && (
+            <span className="hero-pill hero-pill--meta">{spotlight.episodes} EP</span>
+          )}
+          {(spotlight.year || spotlight.season) && (
+            <span className="hero-pill hero-pill--meta">{spotlight.year || spotlight.season}</span>
+          )}
         </motion.div>
         <motion.div variants={heroItem} className="hero-actions">
           {spotlight.status === "NOT_YET_RELEASED" || spotlight.status === "CANCELLED" ? (

@@ -163,9 +163,11 @@ export default function SettingsPage() {
   }, [settingsReady, syncStatus.mal?.connected, syncStatus.anilist?.connected]);
 
   const initial = (profile.username || "U").charAt(0).toUpperCase();
-  const joinDate = currentUser?.memberSince
-    ? new Date(currentUser.memberSince).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
-    : "May 24, 2026";
+  const joinDate = currentUser?.createdAt
+    ? new Date(currentUser.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+    : (currentUser?.memberSince && currentUser.memberSince > 2000
+      ? `Jan 1, ${currentUser.memberSince}`
+      : "");
 
   const toggle = async (id) => {
     setSettings(prev => ({ ...prev, [id]: !prev[id] }));
@@ -441,7 +443,7 @@ export default function SettingsPage() {
           </div>
           <div className="st-profile-info">
             <span className="st-profile-name">{profile.username}</span>
-            <span className="st-profile-joined">{joinDate !== "Jan 1, 1970" ? "Joined " + joinDate : ""}</span>
+            <span className="st-profile-joined">{joinDate ? `Joined ${joinDate}` : ""}</span>
           </div>
         </div>
         <button className="st-btn st-btn--danger" onClick={handleLogout}>

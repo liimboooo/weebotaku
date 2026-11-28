@@ -2,6 +2,7 @@ import api from "./api";
 
 const SETTINGS_KEY = "otaku_settings";
 const SYNC_KEY = "otaku_sync";
+const hasToken = () => !!localStorage.getItem("token");
 
 const DEFAULTS = {
   darkMode: "auto", fontSize: "Medium", accentColor: "#ffffff",
@@ -22,6 +23,7 @@ const DEFAULTS = {
 
 const settingsService = {
   async load() {
+    if (!hasToken()) return { ...DEFAULTS };
     try {
       const data = await api.get("/auth/settings");
       if (data?.success && data?.settings) {
@@ -42,6 +44,7 @@ const settingsService = {
   async save(settings) {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     window.dispatchEvent(new Event('settings-changed'));
+    if (!hasToken()) return;
     try {
       await api.put("/auth/settings", settings);
     } catch (e) {
@@ -50,6 +53,7 @@ const settingsService = {
   },
 
   async fetchFromServer() {
+    if (!hasToken()) return null;
     try {
       const data = await api.get("/auth/settings");
       if (data?.success && data?.settings) {

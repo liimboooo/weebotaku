@@ -91,12 +91,14 @@ export default function ProfilePage() {
         if (u.ratings) setRated(u.ratings);
         if (u.favorites) setFavorites(u.favorites);
         if (u.socialLinks) setSocialLinks(u.socialLinks || {});
-        if (u.memberSince || u.createdAt) {
-          const d = new Date(u.memberSince || u.createdAt);
-          if (!isNaN(d.getTime())) {
+        if (u.createdAt) {
+          const d = new Date(u.createdAt);
+          if (!isNaN(d.getTime()) && d.getFullYear() > 1970) {
             const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
             setJoinDate(`${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`);
           }
+        } else if (u.memberSince && u.memberSince > 2000) {
+          setJoinDate(`Jan 1, ${u.memberSince}`);
         }
       } else {
         // Not logged in — fallback to localStorage
@@ -133,8 +135,12 @@ export default function ProfilePage() {
             if (u.socialLinks) setSocialLinks(u.socialLinks || {});
             if (u.createdAt) {
               const d = new Date(u.createdAt);
-              const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-              setJoinDate(`${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`);
+              if (!isNaN(d.getTime()) && d.getFullYear() > 1970) {
+                const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+                setJoinDate(`${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`);
+              }
+            } else if (u.memberSince && u.memberSince > 2000) {
+              setJoinDate(`Jan 1, ${u.memberSince}`);
             }
           }
         } catch (e) { console.error('[Otaku] Profile load failed:', e); }

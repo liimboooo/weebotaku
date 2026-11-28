@@ -118,7 +118,8 @@ export default function HistoryPage() {
     const animeSet  = new Set(history.map(h => h.animeId));
     const totalSecs = history.reduce((acc, h) => {
       const eps = Math.max(0, (h.episode || 1) - 1);
-      return acc + eps * 24 * 60 + Math.floor(h.position || 0);
+      const dur = (h.duration || 24) * 60;
+      return acc + eps * dur + Math.floor(h.position || 0);
     }, 0);
     return {
       anime:     animeSet.size,
@@ -290,7 +291,7 @@ export default function HistoryPage() {
                   <ul className="hp-list">
                     <AnimatePresence>
                       {group.items.map((item, idx) => {
-                        const secs     = Math.max(0, (item.episode || 1) - 1) * 24 * 60 + Math.floor(item.position || 0);
+                        const secs     = Math.max(0, (item.episode || 1) - 1) * ((item.duration || 24) * 60) + Math.floor(item.position || 0);
                         const totalEps = item.totalEpisodes || 0;
                         const pct      = totalEps > 0 ? Math.min((item.episode || 1) / totalEps * 100, 100) : 0;
                         const title    = item.animeName || item.name || "Unknown";

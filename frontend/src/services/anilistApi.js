@@ -13,6 +13,7 @@ function mapAnime(a) {
     votes: a.votes || 0,
     year: a.year || 0,
     episodes: a.episodes || 0,
+    duration: a.duration || 24,
     status: a.status ? statusLabel(a.status) : 'Unknown',
     genres: a.genres || [],
     synopsis: a.synopsis || '',

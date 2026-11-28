@@ -44,7 +44,10 @@ class ApiClient {
 
       clearTimeout(timeout);
 
-      if (response.status === 401 && !this._redirecting && !options.skipAuthRedirect) {
+      // Guests call protected endpoints too (settings, watch history, etc.). A 401
+      // without a token is expected and must never log out or wipe guest data.
+      const wasSignedIn = !!this.getToken();
+      if (response.status === 401 && wasSignedIn && !this._redirecting && !options.skipAuthRedirect) {
         this._redirecting = true;
         const keysToRemove = [
           STORAGE_KEYS.TOKEN, STORAGE_KEYS.USER, STORAGE_KEYS.USERNAME, STORAGE_KEYS.IS_LOGGED_IN,
