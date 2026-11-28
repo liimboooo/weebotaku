@@ -11,7 +11,6 @@ async function startMemoryServer() {
   const { MongoMemoryServer } = require('mongodb-memory-server');
   const mongod = await MongoMemoryServer.create();
   const uri = mongod.getUri();
-  console.log(`⚡ Using in-memory MongoDB: ${uri}`);
   return uri;
 }
 
@@ -35,7 +34,6 @@ const connectDB = async () => {
       family: 4,
       autoIndex: process.env.NODE_ENV !== 'production',
     }).then(m => {
-      console.log(`✅ MongoDB connected: ${m.connection.host}`);
       return m;
     }).catch(async () => {
       cached.promise = null;
@@ -48,7 +46,6 @@ const connectDB = async () => {
         family: 4,
         autoIndex: true,
       }).then(m => {
-        console.log(`✅ In-memory MongoDB connected: ${m.connection.host}`);
         return m;
       });
       return cached.promise;

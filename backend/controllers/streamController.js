@@ -344,7 +344,6 @@ exports.streamProxy = async (req, res) => {
   try {
     const targetUrl = req.query.url;
     const referer = req.query.ref || '';
-    console.log('[proxy] target=', targetUrl?.slice(0, 50), 'ref=', referer);
     if (!targetUrl) return res.status(400).send('url parameter required');
 
     let targetParsed;
@@ -359,7 +358,6 @@ exports.streamProxy = async (req, res) => {
 
     const proxyRes = await fetch(targetUrl, { headers, signal: AbortSignal.timeout(9000), redirect: 'follow' });
     if (!proxyRes.ok) {
-      console.log('[proxy] upstream FAIL:', proxyRes.status, targetUrl.slice(0, 60), 'ref=', referer);
       return res.status(proxyRes.status).send('Upstream error');
     }
 
