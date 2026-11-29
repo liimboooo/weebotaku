@@ -9,7 +9,7 @@ import useDocumentTitle from "../hooks/useDocumentTitle";
 import "./AuthPage.css";
 
 export default function AuthPage() {
-  useDocumentTitle("Otaku");
+  useDocumentTitle("Vika");
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();

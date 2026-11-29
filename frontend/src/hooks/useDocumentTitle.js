@@ -4,7 +4,7 @@ export default function useDocumentTitle(title) {
   useEffect(() => {
     if (!title) return;
     const prev = document.title;
-    document.title = `${title} | Otaku`;
+    document.title = `${title} | Vika`;
     return () => { document.title = prev; };
   }, [title]);
 }

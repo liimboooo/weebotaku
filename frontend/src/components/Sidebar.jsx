@@ -90,7 +90,7 @@ export default function Sidebar() {
       >
         <div className="sd-header">
           <button className="sd-brand" onClick={() => go('/home')}>
-            <img src="/logo.svg" alt="Otaku" className="sd-brand-logo" />
+            <span className="sd-brand-logo">Vika</span>
           </button>
         </div>
 
