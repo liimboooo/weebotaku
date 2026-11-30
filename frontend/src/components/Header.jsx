@@ -243,7 +243,7 @@ export default function Header({ isHome = false, transparentHeader = false }) {
           </button>
           <span className="top-nav-divider" />
           <button className="top-nav-brand" onClick={() => navigate('/home')} aria-label="Home">
-            <span className="brand-logo">Vika</span>
+            <img src="/logo.svg" alt="Otaku" className="brand-logo" />
           </button>
         </div>
 

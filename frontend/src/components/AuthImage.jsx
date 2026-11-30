@@ -23,7 +23,7 @@ export default function AuthImage() {
             <span className="auth-image-logo-letter">A</span>
           </div>
           <div className="auth-image-logo-text">
-            <span className="auth-image-logo-title">Vika</span>
+            <span className="auth-image-logo-title">Otaku</span>
             <span className="auth-image-logo-badge">SOCIAL</span>
           </div>
         </div>
