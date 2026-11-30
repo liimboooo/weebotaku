@@ -109,7 +109,6 @@ export default function SettingsPage() {
   if (!initialProfileRef.current) initialProfileRef.current = { ...profile };
 
   const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [deleteConfirm, setDeleteConfirm] = useState(false);
   const [showPassword, setShowPassword] = useState({ current: false, newPass: false, confirm: false });
   const [pwFields, setPwFields] = useState({ current: "", newPass: "", confirm: "" });
   const [pwStrength, setPwStrength] = useState({ label: "", color: "", width: "0%" });
@@ -335,11 +334,6 @@ export default function SettingsPage() {
     }
   };
 
-
-  const handleSavePreferences = async () => {
-    await settingsService.save(settings);
-    showToast("Preferences saved!");
-  };
 
   const back = () => setPage("home");
 

@@ -16,9 +16,8 @@ import {
 import AnimatedPage from "../components/AnimatedPage";
 import { fetchBrowseAnime, fetchAnimeGenres, fetchAnimeTags } from "../services/anilistApi";
 import usePrefetchAnime from "../hooks/usePrefetchAnime";
-import { loadWatchlist, addToWatchlist, removeFromWatchlist, loadWatchHistory } from "../services/storage";
+import { loadWatchlist, addToWatchlist, removeFromWatchlist } from "../services/storage";
 import { addNotification } from "../services/notificationService";
-import { findStreamingSource } from "../services/animeApi";
 import AnimeWatch from "./Feeds/AnimeWatch";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import "./Browse.css";
@@ -154,7 +153,7 @@ export default function Browse() {
 
   const [watchlist, setWatchlist] = useState(loadWatchlist());
   const [watchAnime, setWatchAnime] = useState(null);
-  const [watchingId, setWatchingId] = useState(null);
+  const [watchingId] = useState(null);
 
   useEffect(() => {
     fetchAnimeGenres().then(setGenres).catch(err => console.error('[Otaku] Failed to load genres:', err));

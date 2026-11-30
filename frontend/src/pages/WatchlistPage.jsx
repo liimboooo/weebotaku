@@ -48,7 +48,7 @@ export default function WatchlistPage() {
   const [statusFilter, setStatusFilter] = useState("All");
   const [sortBy, setSortBy] = useState("recent");
   const [isScrolled, setIsScrolled] = useState(false);
-  const [hoveredCard, setHoveredCard] = useState(null);
+  const [, setHoveredCard] = useState(null);
 
   const refresh = () => setAnimeList(loadWatchlist());
 

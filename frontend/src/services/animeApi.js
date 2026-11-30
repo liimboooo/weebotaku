@@ -48,17 +48,6 @@ async function raceToFirst(promises) {
   });
 }
 
-async function fetchWithTimeout(url, timeout = FETCH_TIMEOUT) {
-  const controller = new AbortController();
-  const id = setTimeout(() => controller.abort(), timeout);
-  try {
-    const res = await fetch(url, { signal: controller.signal, mode: "cors" });
-    return res;
-  } finally {
-    clearTimeout(id);
-  }
-}
-
 function extractServers(data) {
   if (!data) return null;
   if (Array.isArray(data.servers) && data.servers.length > 0) return data.servers;
@@ -157,19 +146,6 @@ function extractAnilistId(coverUrl) {
   const m = (coverUrl || "").match(/[bn]x(\d+)-/);
   return m ? parseInt(m[1], 10) : null;
 }
-
-let parsedSources = null;
-try {
-  if (process.env.REACT_APP_STREAM_SOURCES) {
-    parsedSources = JSON.parse(process.env.REACT_APP_STREAM_SOURCES);
-  }
-} catch {}
-const SOURCES = parsedSources || {
-  reanime: {
-    name: "reanime",
-    base: REANIME_BASE,
-  },
-};
 
 const searchCache = new Map();
 

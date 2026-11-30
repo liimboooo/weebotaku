@@ -69,7 +69,6 @@ export default function AnimeDetail() {
   });
   const [langKey, setLangKey] = useState(0);
   const [visibleCount, setVisibleCount] = useState(50);
-  const [epPage, setEpPage] = useState(0);
   const [seekTo, setSeekTo] = useState(null);
   const [sourceLookupDone, setSourceLookupDone] = useState(false);
   const [streamMode, setStreamMode] = useState("iframe");
