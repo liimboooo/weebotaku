@@ -284,23 +284,8 @@ exports.autoSources = async (req, res) => {
         const ahData = await ahRes.json();
         const streams = ahData.streams || [];
 
-        // Prefer embed (self-contained player, no segment proxy 403 issues).
-        const embed = streams.find(s => typeof s.embedUrl === 'string' && s.embedUrl.length > 0);
-        if (embed) {
-          const embedUrl = embed.embedUrl || embed.url;
-          const result = {
-            type: 'embed',
-            provider: `${pname}:${embed.server || 'embed'}`,
-            stream: { url: embedUrl, quality: 'auto' },
-            subtitles: [],
-            intro: ahData.intro || embed.intro || null,
-            outro: ahData.outro || embed.outro || null,
-          };
-          streamCache.set(cacheKey, { data: result, time: Date.now() });
-          return res.json({ success: true, data: result });
-        }
-
-        // Fallback to HLS.
+        // Prefer direct HLS playback (proxied through our backend) so the browser
+        // talks to our server only. Falls back to the Megaplay embed iframe.
         const activeHls = streams.find(s => s.type === 'hls' && s.url && s.isActive) || streams.find(s => s.type === 'hls' && s.url);
         if (activeHls) {
           const referer = activeHls.referer || 'https://megaplay.buzz/';
@@ -314,6 +299,21 @@ exports.autoSources = async (req, res) => {
               .map(s => ({ url: s.url, label: s.label || s.srclang, srclang: s.srclang || 'en', default: !!s.default })),
             intro: ahData.intro || activeHls.intro || null,
             outro: ahData.outro || activeHls.outro || null,
+          };
+          streamCache.set(cacheKey, { data: result, time: Date.now() });
+          return res.json({ success: true, data: result });
+        }
+
+        const embed = streams.find(s => typeof s.embedUrl === 'string' && s.embedUrl.length > 0);
+        if (embed) {
+          const embedUrl = embed.embedUrl || embed.url;
+          const result = {
+            type: 'embed',
+            provider: `${pname}:${embed.server || 'embed'}`,
+            stream: { url: embedUrl, quality: 'auto' },
+            subtitles: [],
+            intro: ahData.intro || embed.intro || null,
+            outro: ahData.outro || embed.outro || null,
           };
           streamCache.set(cacheKey, { data: result, time: Date.now() });
           return res.json({ success: true, data: result });

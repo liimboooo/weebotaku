@@ -329,7 +329,7 @@ export async function getMiruroEpisodes(anilistId) {
 }
 
 export async function getMiruroStream(anilistId, episodeNum, category = 'sub', animeTitle = '') {
-  // Try anikoto first (has embed), then reanime (HLS)
+  // Try anikoto first, then reanime (HLS via backend proxy, embed iframe fallback)
   for (const prov of ['anikoto', 'reanime']) {
     try {
       const controller = new AbortController();
@@ -339,7 +339,22 @@ export async function getMiruroStream(anilistId, episodeNum, category = 'sub', a
       if (!res.ok) continue;
       const json = await res.json();
       const streams = json.streams || [];
-      // Prefer embed (self-contained player)
+      // Prefer direct HLS playback routed through our backend proxy. The browser
+      // talks to our server only (no third-party player scripts / cookies involved).
+      // Falls back to the Megaplay embed iframe when no HLS stream is available.
+      const hls = streams.find(s => s.type === 'hls' && s.url && s.isActive) || streams.find(s => s.type === 'hls' && s.url);
+      if (hls) {
+        const referer = hls.referer || 'https://megaplay.buzz/';
+        return {
+          type: 'hls',
+          provider: prov + ':' + (hls.server || 'HD'),
+          stream: { url: `${API_BASE}/stream/proxy?url=${encodeURIComponent(hls.url)}&ref=${encodeURIComponent(referer)}`, quality: hls.server || 'auto' },
+          subtitles: (json.subtitles || []).filter(s => s.url && !/thumbnail/i.test(s.label || '')).map(s => ({ url: s.url, label: s.label || s.srclang, srclang: s.srclang || 'en', default: !!s.default })),
+          intro: json.intro || hls.intro || null,
+          outro: json.outro || hls.outro || null,
+          _referer: referer,
+        };
+      }
       const embed = streams.find(s => typeof s.embedUrl === 'string' && s.embedUrl.length > 0);
       if (embed) {
         return {
@@ -349,20 +364,6 @@ export async function getMiruroStream(anilistId, episodeNum, category = 'sub', a
           subtitles: [],
           intro: json.intro || embed.intro || null,
           outro: json.outro || embed.outro || null,
-        };
-      }
-      // Fallback to HLS
-      const hls = streams.find(s => s.type === 'hls' && s.url && s.isActive) || streams.find(s => s.type === 'hls' && s.url);
-      if (hls) {
-        const referer = hls.referer || 'https://megaplay.buzz/';
-        return {
-          type: 'hls',
-          provider: prov + ':' + (hls.server || 'HD'),
-          stream: { url: hls.url, quality: hls.server || 'auto' },
-          subtitles: (json.subtitles || []).filter(s => s.url && !/thumbnail/i.test(s.label || '')).map(s => ({ url: s.url, label: s.label || s.srclang, srclang: s.srclang || 'en', default: !!s.default })),
-          intro: json.intro || hls.intro || null,
-          outro: json.outro || hls.outro || null,
-          _referer: referer,
         };
       }
     } catch { continue; }
