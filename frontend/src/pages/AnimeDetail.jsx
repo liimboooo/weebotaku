@@ -1871,7 +1871,7 @@ export default function AnimeDetail() {
                           <div className="meta-text-block">
                             <h3 className="anime-title">{rec?.name || 'Unknown'}</h3>
                             <div className="sub-meta-row">
-                              {rec?.rating && <span className="rating-block"><Star size={10} /> {rec.rating}%</span>}
+                              {rec?.rating > 0 && <span className="rating-block"><Star size={10} /> {rec.rating}%</span>}
                               <span className="type-label">{rec?.genres?.slice(0, 2).join(' • ') || rec?.format || 'Anime'}</span>
                             </div>
                           </div>

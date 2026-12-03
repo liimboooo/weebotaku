@@ -288,7 +288,7 @@ export default function Header({ isHome = false, transparentHeader = false }) {
                   <div className="spi-info">
                     <span className="spi-title">{item.name}</span>
                     <span className="spi-meta">
-                      {item.rating && (
+                      {item.rating > 0 && (
                         <span className="spi-rating"><Star size={10} strokeWidth={0} fill="#ffffff" /> {item.rating.toFixed(1)}</span>
                       )}
                       {item.episodes && <span>{item.episodes} EP</span>}

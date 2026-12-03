@@ -308,7 +308,7 @@ function SeasonGrid({ animeList }) {
             <div className="upcoming-card-img">
               <img src={anime.img} alt={anime.name} loading="lazy" decoding="async" />
               <div className="upcoming-card-badge">
-                {anime.rating && <><Star size={10} fill="#ffffff" color="#ffffff" /> {anime.rating?.toFixed(1)}</>}
+                {anime.rating > 0 && <><Star size={10} fill="#ffffff" color="#ffffff" /> {anime.rating?.toFixed(1)}</>}
               </div>
             </div>
             <div className="upcoming-card-body">
@@ -433,7 +433,7 @@ function HeroSpotlight({ spotlight, onWatch, onDetails }) {
         <motion.h1 className="home-hero-title" variants={heroItem}>{spotlight.name}</motion.h1>
         <motion.p variants={heroItem} className="home-hero-desc">{(spotlight.synopsis || '').replace(/<[^>]*>/g, '').slice(0, 280)}</motion.p>
         <motion.div variants={heroItem} className="hero-pills">
-          {spotlight.rating && (
+          {spotlight.rating > 0 && (
             <span className="hero-pill hero-pill--match">
               <Star size={10} fill="currentColor" /> {spotlight.rating.toFixed(1)}% Match
             </span>
@@ -572,7 +572,7 @@ export default function Home() {
                   <div className="upcoming-card-img">
                     <img src={anime.img} alt={anime.name} loading="lazy" decoding="async" />
                     <div className="upcoming-card-badge">
-                      {anime.rating && <><Star size={10} fill="#ffffff" color="#ffffff" /> {anime.rating?.toFixed(1)}</>}
+                      {anime.rating > 0 && <><Star size={10} fill="#ffffff" color="#ffffff" /> {anime.rating?.toFixed(1)}</>}
                     </div>
                   </div>
                   <div className="upcoming-card-body">
